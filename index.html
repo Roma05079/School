@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Школа</title>
+<style>
+:root{--bg:#eef4ff;--card:#fff;--tx:#1f2a44;--ac:#4f7cff;--ac2:#ffb703;--bd:#d6e0f5}
+@media(prefers-color-scheme:dark){:root{--bg:#141a2b;--card:#1f2842;--tx:#eef2ff;--bd:#33405f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+h1{text-align:center;margin:8px 0 4px}
+.sub{text-align:center;opacity:.7;margin:0 0 18px}
+.menu{display:grid;gap:12px}
+.big{display:flex;align-items:center;gap:14px;padding:18px;border:0;border-radius:18px;background:var(--card);color:var(--tx);font-size:1.15rem;font-weight:700;box-shadow:0 3px 10px #0002;cursor:pointer;text-align:left;width:100%}
+.big span{font-size:2rem}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h2{margin:0;font-size:1.25rem}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 13px;font-size:1rem;cursor:pointer}
+.btn.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.hide{display:none}
+a.home{display:block;text-align:center;margin-top:22px;color:var(--ac);text-decoration:none;font-weight:600}
+/* schedule */
+.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
+.slide{flex:0 0 100%;scroll-snap-align:center;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 10px #0002}
+.slide h3{margin:0 0 8px;text-align:center;font-size:1.4rem}
+.hint{text-align:center;opacity:.6;font-size:.9rem;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{border:1px solid var(--bd);padding:6px 4px;text-align:center}
+th{background:var(--ac);color:#fff}
+td.n{width:28px;font-weight:700}
+/* bells */
+.bell{display:flex;justify-content:space-between;padding:14px;margin:8px 0;border-radius:14px;background:var(--card);font-size:1.1rem;border:2px solid transparent}
+.bell.break{background:transparent;border:2px dashed var(--bd);font-size:.95rem;opacity:.8}
+.bell.now{border-color:var(--ac2);background:#ffb70326}
+/* board */
+#bw{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--bd)}
+#cv{display:block;width:100%;height:55vh;touch-action:none}
+#ti{position:absolute;display:none;background:transparent;border:1px dashed #888;padding:0;outline:none;min-width:80px}
+input[type=color]{width:42px;height:38px;border:0;padding:0;background:none}
+select,input[type=text],textarea{font-size:1rem;border:1px solid var(--bd);border-radius:10px;padding:8px;background:var(--card);color:var(--tx)}
+/* teacher */
+.les{background:var(--card);border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 2px 8px #0002}
+.les h4{margin:0 0 8px}
+.st{border-top:1px solid var(--bd);padding:8px 0}
+.st b{display:block;margin-bottom:6px}
+.g{width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1.05rem;font-weight:700;margin-right:4px}
+.g.s{background:var(--ac);color:#fff}
+.g.n.s{background:#e63946}
+.rm{width:100%;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="home">
+  <h1>🏫 Школа</h1>
+  <p class="sub">Выбирай, что делать!</p>
+  <div class="menu">
+    <button class="big" data-go="sch"><span>📅</span>Расписание классов</button>
+    <button class="big" data-go="brd"><span>🖍️</span>Доска</button>
+    <button class="big" data-go="bel"><span>🔔</span>Расписание звонков</button>
+    <button class="big" data-go="tch"><span>👩‍🏫</span>Для учителей</button>
+  </div>
+  <a class="home" href="https://roma05079.github.io/Games/">← Ко всем играм</a>
+</div>
+
+<!-- Расписание -->
+<div id="sch" class="hide">
+  <div class="top"><button class="btn" data-go="home">←</button><h2>Расписание</h2></div>
+  <div class="row" id="letters"></div>
+  <div class="hint">👈 свайпай, чтобы сменить класс (1–11) 👉</div>
+  <div class="swipe" id="swipe"></div>
+</div>
+
+<!-- Доска -->
+<div id="brd" class="hide">
+  <div class="top"><button class="btn" data-go="home">←</button><h2>Доска</h2></div>
+  <div class="row">
+    <button class="btn on" id="mPen">✍️ Пальцем</button>
+    <button class="btn" id="mKey">⌨️ Клавиатура</button>
+    <button class="btn" id="mEr">🧽 Ластик</button>
+    <button class="btn" id="clr">🗑️ Очистить</button>
+  </div>
+  <div class="row">
+    Цвет: <input type="color" id="pc" value="#ffffff">
+    Доска: <input type="color" id="bc" value="#1f6f4a">
+    <select id="fn">
+      <option value="Arial">Arial</option>
+      <option value="Georgia">Georgia</option>
+      <option value="'Comic Sans MS',cursive">Comic Sans</option>
+      <option value="'Courier New',monospace">Courier</option>
+      <option value="'Brush Script MT',cursive">Рукописный</option>
+      <option value="Impact,sans-serif">Impact</option>
+    </select>
+    <select id="sz"><option value="3">Тонко</option><option value="6" selected>Средне</option><option value="12">Толсто</option></select>
+  </div>
+  <div id="bw"><canvas id="cv"></canvas><input type="text" id="ti" placeholder="Пиши..."></div>
+  <div class="hint">В режиме «Клавиатура» нажми на доску и печатай, затем Enter.</div>
+</div>
+
+<!-- Звонки -->
+<div id="bel" class="hide">
+  <div class="top"><button class="btn" data-go="home">←</button><h2>Расписание звонков</h2></div>
+  <div class="hint">Каждый день: урок 10 минут, перемена 5 минут</div>
+  <div id="bells"></div>
+</div>
+
+<!-- Учителям -->
+<div id="tch" class="hide">
+  <div class="top"><button class="btn" data-go="home">←</button><h2>Журнал учителя</h2></div>
+  <div class="hint">Класс 5 А</div>
+  <div class="row" id="days"></div>
+  <div id="lessons"></div>
+</div>
+
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const DAYS=['Понедельник','Вторник','Среда','Четверг','Пятница'];
+const LET=['А','Б','В','Г'];
+const LOW=['Математика','Русский язык','Чтение','Окружающий мир','Физкультура','Музыка','ИЗО','Технология','Английский','Родной язык'];
+const MID=['Математика','Русский язык','Литература','История','Биология','География','Английский','Физкультура','Информатика','Физика','Обществознание'];
+const HIGH=['Алгебра','Геометрия','Физика','Химия','Литература','История','Обществознание','Информатика','Английский','Физкультура'];
+function subj(g,l,d,n){const L=g<=4?LOW:g<=9?MID:HIGH;return L[(g+l*2+d*3+n*3)%L.length]}
+function lessonsFor(g,l,d){return [0,1,2,3].map(n=>subj(g,l,d,n))}
+
+/* навигация */
+const screens=['home','sch','brd','bel','tch'];
+function go(id){screens.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));if(id==='brd')initBoard();if(id==='bel')drawBells();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* расписание */
+let curL=0;
+function drawSchedule(){
+  $('#letters').innerHTML='Буква: '+LET.map((x,i)=>`<button class="btn ${i===curL?'on':''}" data-l="${i}">${x}</button>`).join('');
+  let h='';
+  for(let g=1;g<=11;g++){
+    h+=`<div class="slide"><h3>${g} «${LET[curL]}» класс</h3><table><tr><th></th>${DAYS.map(d=>`<th>${d.slice(0,2)}</th>`).join('')}</tr>`;
+    for(let n=0;n<4;n++)h+=`<tr><td class="n">${n+1}</td>`+DAYS.map((_,d)=>`<td>${subj(g,curL,d,n)}</td>`).join('')+'</tr>';
+    h+='</table></div>';
+  }
+  $('#swipe').innerHTML=h;
+}
+$('#letters').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const x=$('#swipe').scrollLeft;curL=+b.dataset.l;drawSchedule();$('#swipe').scrollLeft=x});
+
+/* звонки */
+const T=[[480,490],[495,505],[510,520],[525,535]];
+const fm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function drawBells(){
+  const now=new Date(),m=now.getHours()*60+now.getMinutes();let h='';
+  T.forEach((t,i)=>{
+    h+=`<div class="bell ${m>=t[0]&&m<t[1]?'now':''}"><b>Урок ${i+1}</b><span>${fm(t[0])} – ${fm(t[1])}</span></div>`;
+    if(i<3)h+=`<div class="bell break ${m>=t[1]&&m<T[i+1][0]?'now':''}"><span>Перемена</span><span>${fm(t[1])} – ${fm(T[i+1][0])}</span></div>`;
+  });
+  $('#bells').innerHTML=h;
+}
+setInterval(()=>{if(!$('#bel').classList.contains('hide'))drawBells()},30000);
+
+/* доска */
+const cv=$('#cv'),ctx=cv.getContext('2d');let mode='pen',inited=false,drawing=false,last=null,bgc='#1f6f4a';
+function initBoard(){
+  const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(inited&&cv.width===Math.round(r.width*dpr))return;
+  const img=inited?cv.toDataURL():null;
+  cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle=bgc;ctx.fillRect(0,0,r.width,r.height);
+  if(img){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=img}
+  inited=true;
+}
+function setMode(m){mode=m;['Pen','Key','Er'].forEach(k=>$('#m'+k).classList.remove('on'));$('#m'+{pen:'Pen',key:'Key',er:'Er'}[m]).classList.add('on');finishText()}
+$('#mPen').onclick=()=>setMode('pen');$('#mKey').onclick=()=>setMode('key');$('#mEr').onclick=()=>setMode('er');
+$('#clr').onclick=()=>{const r=cv.getBoundingClientRect();ctx.fillStyle=bgc;ctx.fillRect(0,0,r.width,r.height)};
+$('#bc').oninput=e=>{const r=cv.getBoundingClientRect(),old=bgc;bgc=e.target.value;
+  // перекрашиваем только фон: заменяем старый цвет на новый
+  const d=ctx.getImageData(0,0,cv.width,cv.height),o=hex(old),n=hex(bgc);
+  for(let i=0;i<d.data.length;i+=4)if(Math.abs(d.data[i]-o[0])+Math.abs(d.data[i+1]-o[1])+Math.abs(d.data[i+2]-o[2])<12){d.data[i]=n[0];d.data[i+1]=n[1];d.data[i+2]=n[2]}
+  ctx.putImageData(d,0,0)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{
+  if(mode==='key'){finishText();startText(pt(e));return}
+  drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId);stroke(last,last)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);stroke(last,p);last=p});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+function stroke(a,b){
+  ctx.strokeStyle=mode==='er'?bgc:$('#pc').value;ctx.lineWidth=mode==='er'?+$('#sz').value*4:+$('#sz').value;
+  ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+let tp=null;const ti=$('#ti');
+function startText(p){tp=p;const s=Math.max(18,+$('#sz').value*4);
+  Object.assign(ti.style,{display:'block',left:p.x+'px',top:(p.y-s)+'px',font:s+'px '+$('#fn').value,color:$('#pc').value,height:(s*1.3)+'px'});
+  ti.value='';ti.focus()}
+function finishText(){
+  if(ti.style.display==='block'&&ti.value&&tp){const s=Math.max(18,+$('#sz').value*4);
+    ctx.fillStyle=$('#pc').value;ctx.font=s+'px '+$('#fn').value;ctx.textBaseline='alphabetic';ctx.fillText(ti.value,tp.x+1,tp.y)}
+  ti.style.display='none';ti.value='';tp=null}
+ti.addEventListener('keydown',e=>{if(e.key==='Enter')finishText()});
+window.addEventListener('resize',()=>{if(!$('#brd').classList.contains('hide'))initBoard()});
+
+/* учитель */
+const KIDS=['Эмилия Бузикова','Алексей Шабалов','Арина Шабалова','Гордей Тележников'];
+let day=Math.min(Math.max(new Date().getDay()-1,0),4),db={};
+try{db=JSON.parse(localStorage.getItem('school_j')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('school_j',JSON.stringify(db))}catch(e){}};
+function drawTeacher(){
+  $('#days').innerHTML=DAYS.map((d,i)=>`<button class="btn ${i===day?'on':''}" data-d="${i}">${d}</button>`).join('');
+  $('#lessons').innerHTML=lessonsFor(5,0,day).map((s,n)=>`<div class="les"><h4>${n+1} урок · ${s}</h4>`+KIDS.map((k,ki)=>{
+    const key=`${day}_${n}_${ki}`,v=db[key]||{};
+    return `<div class="st"><b>${k}</b>`+['2','3','4','5','Н'].map(x=>`<button class="g ${x==='Н'?'n':''} ${v.g===x?'s':''}" data-k="${key}" data-g="${x}">${x}</button>`).join('')+
+    `<input type="text" class="rm" data-r="${key}" placeholder="Замечание..." value="${(v.r||'').replace(/"/g,'&quot;')}"></div>`}).join('')+'</div>').join('');
+}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){day=+b.dataset.d;drawTeacher()}});
+$('#lessons').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
+  const k=b.dataset.k;db[k]=db[k]||{};db[k].g=db[k].g===b.dataset.g?'':b.dataset.g;save();
+  b.parentNode.querySelectorAll('.g').forEach(x=>x.classList.toggle('s',x.dataset.g===db[k].g))});
+$('#lessons').addEventListener('input',e=>{const k=e.target.dataset.r;if(!k)return;db[k]=db[k]||{};db[k].r=e.target.value;save()});
+
+drawSchedule();drawTeacher();
+</script>
+</body>
+</html>
