@@ -14,7 +14,10 @@ h1{text-align:center;margin:8px 0 4px}
 .sub{text-align:center;opacity:.7;margin:0 0 18px}
 .menu{display:grid;gap:12px}
 .big{display:flex;align-items:center;gap:14px;padding:18px;border:0;border-radius:18px;background:var(--card);color:var(--tx);font-size:1.15rem;font-weight:700;box-shadow:0 3px 10px #0002;cursor:pointer;text-align:left;width:100%}
-.big span{font-size:2rem}
+.big span{width:2.4rem;height:2.4rem;flex:none}
+[data-ic]{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.25em}
+h1 [data-ic]{width:1.1em;height:1.1em;vertical-align:-.15em}
+i[data-ic]{font-style:normal}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .top h2{margin:0;font-size:1.25rem}
 .btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 13px;font-size:1rem;cursor:pointer}
@@ -31,10 +34,6 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 td,th{border:1px solid var(--bd);padding:6px 4px;text-align:center}
 th{background:var(--ac);color:#fff}
 td.n{width:28px;font-weight:700}
-/* bells */
-.bell{display:flex;justify-content:space-between;padding:14px;margin:8px 0;border-radius:14px;background:var(--card);font-size:1.1rem;border:2px solid transparent}
-.bell.break{background:transparent;border:2px dashed var(--bd);font-size:.95rem;opacity:.8}
-.bell.now{border-color:var(--ac2);background:#ffb70326}
 /* board */
 #bw{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--bd)}
 #cv{display:block;width:100%;height:55vh;touch-action:none}
@@ -56,13 +55,12 @@ select,input[type=text],textarea{font-size:1rem;border:1px solid var(--bd);borde
 <div class="wrap">
 
 <div id="home">
-  <h1>🏫 Школа</h1>
+  <h1><i data-ic="school"></i> Школа</h1>
   <p class="sub">Выбирай, что делать!</p>
   <div class="menu">
-    <button class="big" data-go="sch"><span>📅</span>Расписание классов</button>
-    <button class="big" data-go="brd"><span>🖍️</span>Доска</button>
-    <button class="big" data-go="bel"><span>🔔</span>Расписание звонков</button>
-    <button class="big" data-go="tch"><span>👩‍🏫</span>Для учителей</button>
+    <button class="big" data-go="sch"><span data-ic="cal"></span>Расписание классов</button>
+    <button class="big" data-go="brd"><span data-ic="brd"></span>Доска</button>
+    <button class="big" data-go="tch"><span data-ic="teach"></span>Для учителей</button>
   </div>
   <a class="home" href="https://roma05079.github.io/Games/">← Ко всем играм</a>
 </div>
@@ -71,7 +69,7 @@ select,input[type=text],textarea{font-size:1rem;border:1px solid var(--bd);borde
 <div id="sch" class="hide">
   <div class="top"><button class="btn" data-go="home">←</button><h2>Расписание</h2></div>
   <div class="row" id="letters"></div>
-  <div class="hint">👈 свайпай, чтобы сменить класс (1–11) 👉</div>
+  <div class="hint">← свайпай, чтобы сменить класс (1–11) →</div>
   <div class="swipe" id="swipe"></div>
 </div>
 
@@ -79,10 +77,10 @@ select,input[type=text],textarea{font-size:1rem;border:1px solid var(--bd);borde
 <div id="brd" class="hide">
   <div class="top"><button class="btn" data-go="home">←</button><h2>Доска</h2></div>
   <div class="row">
-    <button class="btn on" id="mPen">✍️ Пальцем</button>
-    <button class="btn" id="mKey">⌨️ Клавиатура</button>
-    <button class="btn" id="mEr">🧽 Ластик</button>
-    <button class="btn" id="clr">🗑️ Очистить</button>
+    <button class="btn on" id="mPen"><i data-ic="pen"></i> Пальцем</button>
+    <button class="btn" id="mKey"><i data-ic="key"></i> Клавиатура</button>
+    <button class="btn" id="mEr"><i data-ic="er"></i> Ластик</button>
+    <button class="btn" id="clr"><i data-ic="trash"></i> Очистить</button>
   </div>
   <div class="row">
     Цвет: <input type="color" id="pc" value="#ffffff">
@@ -101,19 +99,20 @@ select,input[type=text],textarea{font-size:1rem;border:1px solid var(--bd);borde
   <div class="hint">В режиме «Клавиатура» нажми на доску и печатай, затем Enter.</div>
 </div>
 
-<!-- Звонки -->
-<div id="bel" class="hide">
-  <div class="top"><button class="btn" data-go="home">←</button><h2>Расписание звонков</h2></div>
-  <div class="hint">Каждый день: урок 10 минут, перемена 5 минут</div>
-  <div id="bells"></div>
-</div>
-
 <!-- Учителям -->
 <div id="tch" class="hide">
   <div class="top"><button class="btn" data-go="home">←</button><h2>Журнал учителя</h2></div>
-  <div class="hint">Класс 5 А</div>
-  <div class="row" id="days"></div>
-  <div id="lessons"></div>
+  <div id="gate"><div class="les">
+    <div style="text-align:center"><i data-ic="lock" style="width:52px;height:52px"></i></div>
+    <input type="password" id="pw" placeholder="Пароль" autocomplete="off" style="width:100%;margin:10px 0">
+    <button class="btn on" id="pwb" style="width:100%">Войти</button>
+    <div id="pwm" style="color:#e63946;font-weight:700;text-align:center;margin-top:10px"></div>
+  </div></div>
+  <div id="jr" class="hide">
+    <div class="row">Класс: <select id="cg"></select><select id="cl"></select></div>
+    <div class="row" id="days"></div>
+    <div id="lessons"></div>
+  </div>
 </div>
 
 </div>
@@ -128,8 +127,8 @@ function subj(g,l,d,n){const L=g<=4?LOW:g<=9?MID:HIGH;return L[(g+l*2+d*3+n*3)%L
 function lessonsFor(g,l,d){return [0,1,2,3].map(n=>subj(g,l,d,n))}
 
 /* навигация */
-const screens=['home','sch','brd','bel','tch'];
-function go(id){screens.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));if(id==='brd')initBoard();if(id==='bel')drawBells();window.scrollTo(0,0)}
+const screens=['home','sch','brd','tch'];
+function go(id){lock();screens.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));if(id==='brd')initBoard();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
 /* расписание */
@@ -145,19 +144,6 @@ function drawSchedule(){
   $('#swipe').innerHTML=h;
 }
 $('#letters').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const x=$('#swipe').scrollLeft;curL=+b.dataset.l;drawSchedule();$('#swipe').scrollLeft=x});
-
-/* звонки */
-const T=[[480,490],[495,505],[510,520],[525,535]];
-const fm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-function drawBells(){
-  const now=new Date(),m=now.getHours()*60+now.getMinutes();let h='';
-  T.forEach((t,i)=>{
-    h+=`<div class="bell ${m>=t[0]&&m<t[1]?'now':''}"><b>Урок ${i+1}</b><span>${fm(t[0])} – ${fm(t[1])}</span></div>`;
-    if(i<3)h+=`<div class="bell break ${m>=t[1]&&m<T[i+1][0]?'now':''}"><span>Перемена</span><span>${fm(t[1])} – ${fm(T[i+1][0])}</span></div>`;
-  });
-  $('#bells').innerHTML=h;
-}
-setInterval(()=>{if(!$('#bel').classList.contains('hide'))drawBells()},30000);
 
 /* доска */
 const cv=$('#cv'),ctx=cv.getContext('2d');let mode='pen',inited=false,drawing=false,last=null,bgc='#1f6f4a';
@@ -203,11 +189,21 @@ window.addEventListener('resize',()=>{if(!$('#brd').classList.contains('hide'))i
 const KIDS=['Эмилия Бузикова','Алексей Шабалов','Арина Шабалова','Гордей Тележников'];
 let day=Math.min(Math.max(new Date().getDay()-1,0),4),db={};
 try{db=JSON.parse(localStorage.getItem('school_j')||'{}')}catch(e){}
+Object.keys(db).forEach(k=>{if(/^\d_\d_\d$/.test(k)){db['5_0_'+k]=db[k];delete db[k]}});
+let cg=5,cl=0;const PW='U0NIT09MNjc=';
+const enc=x=>{try{return btoa(x)}catch(e){return ''}};
+function lock(){$('#gate').classList.remove('hide');$('#jr').classList.add('hide');$('#pw').value='';$('#pwm').textContent=''}
+function tryPw(){if(enc($('#pw').value)===PW){$('#gate').classList.add('hide');$('#jr').classList.remove('hide');drawTeacher()}else{$('#pwm').textContent='похоже ты не учитель!';$('#pw').value=''}}
+$('#pwb').onclick=tryPw;$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw()});
+$('#cg').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}">${i+1} класс</option>`).join('');
+$('#cl').innerHTML=LET.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+$('#cg').value=cg;
+$('#cg').onchange=e=>{cg=+e.target.value;drawTeacher()};$('#cl').onchange=e=>{cl=+e.target.value;drawTeacher()};
 const save=()=>{try{localStorage.setItem('school_j',JSON.stringify(db))}catch(e){}};
 function drawTeacher(){
   $('#days').innerHTML=DAYS.map((d,i)=>`<button class="btn ${i===day?'on':''}" data-d="${i}">${d}</button>`).join('');
-  $('#lessons').innerHTML=lessonsFor(5,0,day).map((s,n)=>`<div class="les"><h4>${n+1} урок · ${s}</h4>`+KIDS.map((k,ki)=>{
-    const key=`${day}_${n}_${ki}`,v=db[key]||{};
+  $('#lessons').innerHTML=lessonsFor(cg,cl,day).map((s,n)=>`<div class="les"><h4>${n+1} урок · ${s}</h4>`+KIDS.map((k,ki)=>{
+    const key=`${cg}_${cl}_${day}_${n}_${ki}`,v=db[key]||{};
     return `<div class="st"><b>${k}</b>`+['2','3','4','5','Н'].map(x=>`<button class="g ${x==='Н'?'n':''} ${v.g===x?'s':''}" data-k="${key}" data-g="${x}">${x}</button>`).join('')+
     `<input type="text" class="rm" data-r="${key}" placeholder="Замечание..." value="${(v.r||'').replace(/"/g,'&quot;')}"></div>`}).join('')+'</div>').join('');
 }
@@ -217,6 +213,8 @@ $('#lessons').addEventListener('click',e=>{const b=e.target.closest('[data-g]');
   b.parentNode.querySelectorAll('.g').forEach(x=>x.classList.toggle('s',x.dataset.g===db[k].g))});
 $('#lessons').addEventListener('input',e=>{const k=e.target.dataset.r;if(!k)return;db[k]=db[k]||{};db[k].r=e.target.value;save()});
 
+const I={school:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><path d="M6 28L32 9l26 19z" fill="#c0392b"/><rect x="10" y="28" width="44" height="28" fill="#f4c27a"/><rect x="27" y="38" width="10" height="18" rx="1" fill="#7b4a21"/><rect x="15" y="34" width="8" height="9" fill="#9fd3f5"/><rect x="41" y="34" width="8" height="9" fill="#9fd3f5"/><circle cx="32" cy="22" r="4" fill="#fff"/><path d="M32 9V2l8 3-8 2" fill="#4f7cff"/></svg>',cal:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><rect x="7" y="12" width="50" height="45" rx="6" fill="#fff" stroke="#4f7cff" stroke-width="3"/><path d="M7 18a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v6H7z" fill="#e63946"/><rect x="18" y="6" width="5" height="12" rx="2.5" fill="#555"/><rect x="41" y="6" width="5" height="12" rx="2.5" fill="#555"/><g fill="#4f7cff"><rect x="15" y="31" width="7" height="6" rx="1"/><rect x="28" y="31" width="7" height="6" rx="1"/><rect x="41" y="31" width="7" height="6" rx="1"/><rect x="15" y="43" width="7" height="6" rx="1"/><rect x="28" y="43" width="7" height="6" rx="1" fill="#ffb703"/></g></svg>',brd:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><rect x="5" y="8" width="54" height="36" rx="3" fill="#1f6f4a" stroke="#8b5a2b" stroke-width="4"/><path d="M13 32q6-14 11 0t11 0 11-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M20 44l-6 14M44 44l6 14" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/><rect x="24" y="40" width="16" height="3" fill="#ddd"/></svg>',teach:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><path d="M10 58q0-22 22-22t22 22z" fill="#4f7cff"/><circle cx="32" cy="22" r="11" fill="#f2c49b"/><path d="M20 20q2-13 14-12t10 12q-6-6-12-5t-12 5z" fill="#5a3a22"/><rect x="22" y="20" width="9" height="7" rx="3" fill="none" stroke="#333" stroke-width="1.6"/><rect x="33" y="20" width="9" height="7" rx="3" fill="none" stroke="#333" stroke-width="1.6"/><path d="M27 33l5 6 5-6" fill="#fff"/></svg>',pen:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><path d="M8 56l4-14L42 12l10 10-30 30z" fill="#ffb703"/><path d="M8 56l4-14 10 10z" fill="#f2c49b"/><path d="M8 56l2-7 5 5z" fill="#333"/><path d="M45 9l5-5 10 10-5 5z" fill="#e63946"/></svg>',key:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><rect x="3" y="14" width="58" height="36" rx="5" fill="#6b7280"/><g fill="#fff"><rect x="9" y="20" width="7" height="7" rx="1"/><rect x="19" y="20" width="7" height="7" rx="1"/><rect x="29" y="20" width="7" height="7" rx="1"/><rect x="39" y="20" width="7" height="7" rx="1"/><rect x="49" y="20" width="6" height="7" rx="1"/><rect x="9" y="30" width="7" height="7" rx="1"/><rect x="19" y="30" width="7" height="7" rx="1"/><rect x="29" y="30" width="7" height="7" rx="1"/><rect x="39" y="30" width="7" height="7" rx="1"/><rect x="49" y="30" width="6" height="7" rx="1"/><rect x="15" y="40" width="34" height="6" rx="1"/></g></svg>',er:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><g transform="rotate(-40 32 32)"><rect x="6" y="20" width="52" height="24" rx="5" fill="#4f7cff"/><rect x="6" y="20" width="22" height="24" rx="5" fill="#f4a6b7"/></g></svg>',trash:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><path d="M14 22h36l-3 36H17z" fill="#9aa5b8"/><rect x="10" y="14" width="44" height="7" rx="3" fill="#6b7686"/><rect x="24" y="7" width="16" height="7" rx="3" fill="#6b7686"/><path d="M25 28v24M32 28v24M39 28v24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',lock:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#6b7686" stroke-width="6"/><rect x="12" y="28" width="40" height="28" rx="6" fill="#ffb703"/><circle cx="32" cy="40" r="4" fill="#7b4a21"/><rect x="30" y="42" width="4" height="8" rx="2" fill="#7b4a21"/></svg>'};
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=I[e.dataset.ic]);
 drawSchedule();drawTeacher();
 </script>
 </body>
